@@ -302,6 +302,15 @@ function Test-Attestation {
     return $true
 }
 
+function Expand-Zip {
+    param(
+        [Parameter(Mandatory = $true)][string]$Path,
+        [Parameter(Mandatory = $true)][string]$Destination
+    )
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    [System.IO.Compression.ZipFile]::ExtractToDirectory($Path, $Destination)
+}
+
 function Install-App {
     param(
         [Parameter(Mandatory = $true)][string]$Temp,
@@ -317,7 +326,7 @@ function Install-App {
     Save-Download -Uri "$script:Releases/download/$Version/$asset" -Path (Join-Path $Temp $asset)
     Test-Checksum -Path (Join-Path $Temp $asset) -Name $asset -ListPath (Join-Path $Temp 'checksums.txt')
     Test-Attestation -Path (Join-Path $Temp $asset) -Name $asset | Out-Null
-    Expand-Archive -LiteralPath (Join-Path $Temp $asset) -DestinationPath (Join-Path $Temp 'app') -Force
+    Expand-Zip -Path (Join-Path $Temp $asset) -Destination (Join-Path $Temp 'app')
     $bundled = Join-Path (Join-Path $Temp 'app') 'Spinoza.exe'
     if (-not (Test-Path -LiteralPath $bundled)) {
         throw 'the app archive did not contain Spinoza.exe'
@@ -371,7 +380,7 @@ function Install-Spinoza {
         if (Test-Attestation -Path (Join-Path $temp $asset) -Name $asset) {
             Write-Output "Verified the build provenance of $asset"
         }
-        Expand-Archive -LiteralPath (Join-Path $temp $asset) -DestinationPath (Join-Path $temp 'unpacked') -Force
+        Expand-Zip -Path (Join-Path $temp $asset) -Destination (Join-Path $temp 'unpacked')
         $unpacked = Join-Path (Join-Path $temp 'unpacked') 'spinoza.exe'
         if (-not (Test-Path -LiteralPath $unpacked)) {
             throw 'the archive did not contain a spinoza.exe'
