@@ -4,6 +4,7 @@ name: spinoza
 # /cilium\.io/, the name of a sidebar button, as a check on a URL host.
 paths-ignore:
   - frontend/test
+  - e2e
 
 query-filters:
   # Every logged value goes through slog's TextHandler, which escapes control
