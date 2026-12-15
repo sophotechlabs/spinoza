@@ -14,8 +14,7 @@ import {
 import type { RBACGrant, RBACSubject } from '../../src/lib/types';
 
 function stub(body: unknown, ok = true, status = 200) {
-  const fetcher = vi.fn((url: string) => {
-    void url;
+  const fetcher = vi.fn((_url: string) => {
     return Promise.resolve({ ok, status, json: () => Promise.resolve(body) });
   });
   vi.stubGlobal('fetch', fetcher);

@@ -18,9 +18,7 @@ function served(values: Record<string, string>): void {
 }
 
 function stubFetch() {
-  const fetchMock = vi.fn((url: string, init?: { body?: string }) => {
-    void url;
-    void init;
+  const fetchMock = vi.fn((_url: string, _init?: { body?: string }) => {
     return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve({ values: {} }) });
   });
   vi.stubGlobal('fetch', fetchMock);

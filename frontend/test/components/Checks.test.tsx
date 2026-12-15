@@ -54,8 +54,7 @@ function makeGroup(id: string, extra: Partial<CheckGroup> = {}): CheckGroup {
 }
 
 function stub(body: unknown, ok = true) {
-  const fetcher = vi.fn((url: string) => {
-    void url;
+  const fetcher = vi.fn((_url: string) => {
     return Promise.resolve({ ok, status: ok ? 200 : 500, json: () => Promise.resolve(body) });
   });
   vi.stubGlobal('fetch', fetcher);

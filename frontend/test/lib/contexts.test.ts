@@ -17,9 +17,7 @@ import { EMPTY_CONTEXTS, useContextsStore } from '../../src/store/contexts';
 import { bumpClusterEpoch } from '../../src/store/cluster';
 
 function stub(body: unknown, ok = true, status = 200) {
-  const fetchMock = vi.fn((url: string, init?: RequestInit) => {
-    void url;
-    void init;
+  const fetchMock = vi.fn((_url: string, _init?: RequestInit) => {
     return Promise.resolve({ ok, status, json: () => Promise.resolve(body) });
   });
   vi.stubGlobal('fetch', fetchMock);

@@ -40,9 +40,7 @@ function entry(extra: Partial<HistoryEntry> = {}): HistoryEntry {
 }
 
 function stub(body: unknown, ok = true, status = 200) {
-  const fetcher = vi.fn((url: string, init?: RequestInit) => {
-    void url;
-    void init;
+  const fetcher = vi.fn((_url: string, _init?: RequestInit) => {
     return Promise.resolve({
       ok,
       status,

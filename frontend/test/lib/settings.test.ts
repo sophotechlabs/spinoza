@@ -160,9 +160,7 @@ describe('the node shell setting', () => {
   });
 
   it('reaches the server before it resolves', async () => {
-    const fetchMock = vi.fn((url: string, init?: { body?: string }) => {
-      void url;
-      void init;
+    const fetchMock = vi.fn((_url: string, _init?: { body?: string }) => {
       return Promise.resolve({
         ok: true,
         status: 200,

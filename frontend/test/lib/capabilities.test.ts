@@ -4,8 +4,7 @@ import { setActiveCluster } from '../../src/lib/cluster';
 import { bumpClusterEpoch } from '../../src/store/cluster';
 
 function stub(): ReturnType<typeof vi.fn> {
-  const fetchMock = vi.fn((url: string) => {
-    void url;
+  const fetchMock = vi.fn((_url: string) => {
     return Promise.resolve({
       ok: true,
       json: () => Promise.resolve({ helm: true, traffic: false, localShell: true }),

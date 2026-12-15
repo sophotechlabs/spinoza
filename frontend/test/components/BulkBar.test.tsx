@@ -55,8 +55,7 @@ function ok(body: unknown) {
 }
 
 function asked(access: unknown, onObject: (url: string) => unknown = () => ok({})) {
-  return vi.fn((url: string, init?: RequestInit) => {
-    void init;
+  return vi.fn((url: string, _init?: RequestInit) => {
     if (url === '/api/access') {
       return ok(access);
     }

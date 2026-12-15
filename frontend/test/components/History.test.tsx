@@ -22,9 +22,7 @@ function entry(extra: Partial<HistoryEntry> = {}): HistoryEntry {
 }
 
 function stub(body: unknown, ok = true, status = 200) {
-  const fetcher = vi.fn((url: string, init?: RequestInit) => {
-    void url;
-    void init;
+  const fetcher = vi.fn((_url: string, _init?: RequestInit) => {
     return Promise.resolve({
       ok,
       status,
@@ -162,8 +160,7 @@ describe('History', () => {
     let at = -1;
     vi.stubGlobal(
       'fetch',
-      vi.fn((url: string, init?: RequestInit) => {
-        void url;
+      vi.fn((_url: string, init?: RequestInit) => {
         at += 1;
         const failing = init?.method !== 'DELETE' && at > 0;
         return Promise.resolve({
@@ -201,8 +198,7 @@ describe('History', () => {
   it('says so when the clear itself was refused', async () => {
     vi.stubGlobal(
       'fetch',
-      vi.fn((url: string, init?: RequestInit) => {
-        void url;
+      vi.fn((_url: string, init?: RequestInit) => {
         const clearing = init?.method === 'DELETE';
         return Promise.resolve({
           ok: !clearing,

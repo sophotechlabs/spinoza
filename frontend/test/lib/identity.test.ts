@@ -11,9 +11,7 @@ import type { Session } from '../../src/lib/types';
 import { fetchOverview } from '../../src/lib/overview';
 
 function stub(body: unknown, ok = true, status = 200) {
-  const fetchMock = vi.fn((url: string, init?: RequestInit) => {
-    void init;
-    void url;
+  const fetchMock = vi.fn((_url: string, _init?: RequestInit) => {
     return Promise.resolve({ ok, status, json: () => Promise.resolve(body) });
   });
   vi.stubGlobal('fetch', fetchMock);
