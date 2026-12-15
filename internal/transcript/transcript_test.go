@@ -123,6 +123,34 @@ func TestAnIdThatCouldLeaveTheDirectoryIsRefused(t *testing.T) {
 	}
 }
 
+func TestAnIdOutsideTheMintedAlphabetIsRefused(t *testing.T) {
+	held := Open(t.TempDir())
+
+	for _, bad := range []string{"a:stream", "with space", "line\nbreak", "naïve"} {
+		if _, err := held.Start(header(bad)); err == nil {
+			t.Fatalf("id %q was accepted", bad)
+		}
+		if _, _, err := held.Text(bad); err == nil {
+			t.Fatalf("id %q was read", bad)
+		}
+	}
+}
+
+func TestAnIdInTheMintedAlphabetIsKept(t *testing.T) {
+	held := Open(t.TempDir())
+
+	for _, good := range []string{"mfrggzdfmztwq", "Session_2-B"} {
+		started, err := held.Start(header(good))
+		if err != nil {
+			t.Fatalf("id %q was refused: %v", good, err)
+		}
+		started.Close()
+		if _, _, readErr := held.Text(good); readErr != nil {
+			t.Fatalf("id %q could not be read back: %v", good, readErr)
+		}
+	}
+}
+
 func TestAnUnknownSessionIsNamedRatherThanEmpty(t *testing.T) {
 	held := Open(t.TempDir())
 

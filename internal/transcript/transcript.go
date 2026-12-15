@@ -8,6 +8,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"regexp"
 	"slices"
 	"strings"
 	"sync"
@@ -26,6 +27,8 @@ const (
 var errNoDirectory = errors.New("sessions are not being recorded")
 
 var errUnknownSession = errors.New("no session by that name was recorded")
+
+var sessionName = regexp.MustCompile(`^[A-Za-z0-9_-]+$`)
 
 type Header struct {
 	ID     string `json:"id"`
@@ -63,10 +66,11 @@ func (s *Store) pathFor(id string) (string, error) {
 	if !s.On() {
 		return "", errNoDirectory
 	}
-	if id == "" || strings.ContainsAny(id, `/\.`) {
+	name := id + extension
+	if !sessionName.MatchString(id) || !filepath.IsLocal(name) {
 		return "", errUnknownSession
 	}
-	return filepath.Join(s.dir, id+extension), nil
+	return filepath.Join(s.dir, name), nil
 }
 
 type Session struct {
