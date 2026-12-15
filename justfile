@@ -1056,6 +1056,9 @@ e2e-diagnostics:
     kubectl --context {{ test_context }} -n argocd describe deployments,pods > "$output/argocd.txt" 2>&1
     kubectl --context {{ test_context }} -n flux-system describe deployments,pods > "$output/flux.txt" 2>&1
     helm --kube-context {{ test_context }} list -A > "$output/helm-list.txt" 2>&1
+    sysctl fs.inotify > "$output/inotify.txt" 2>&1
+    kubectl --context {{ test_context }} -n kube-system logs -l k8s-app=kube-proxy --all-containers --prefix --previous --ignore-errors --tail=200 > "$output/kube-proxy-previous.log" 2>&1
+    kubectl --context {{ test_context }} -n kube-system logs -l k8s-app=metrics-server --all-containers --prefix --previous --ignore-errors --tail=200 > "$output/metrics-server-previous.log" 2>&1
     for node in $(kind get nodes --name {{ test_cluster }}); do
         docker exec "$node" crictl images > "$output/images-$node.txt" 2>&1
     done
@@ -1425,6 +1428,22 @@ ci-fe-audit: deps audit-fe
 ci-fe-build: deps
     cd frontend && npm run build
     just bundle-budget
+
+ci-kind-host:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    raise() {
+        local key="$1"
+        local wanted="$2"
+        local current
+        current=$(sysctl -n "$key")
+        if [ "$current" -lt "$wanted" ]; then
+            sudo sysctl -w "$key=$wanted" > /dev/null
+        fi
+        echo "ci-kind-host: $key is $(sysctl -n "$key")"
+    }
+    raise fs.inotify.max_user_instances 8192
+    raise fs.inotify.max_user_watches 524288
 
 bundle-budget:
     #!/usr/bin/env bash

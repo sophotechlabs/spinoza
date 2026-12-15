@@ -113,6 +113,7 @@ jobs:
         with:
           cache: false
           install_args: just go kind kubectl helm
+      - run: just ci-kind-host
       - run: printf '%s' "$GH_TOKEN" | helm registry login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

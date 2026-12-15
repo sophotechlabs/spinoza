@@ -140,14 +140,17 @@ jobs:
       - uses: jdx/mise-action@3c2e0cf82a5b2e5249f0d3635a4d83d0ae861518
         with:
           install_args: just node go kind kubectl helm
+      - run: just ci-kind-host
+      - id: host
+        run: echo "release=$(lsb_release -si)-$(lsb_release -sr)" >> "$GITHUB_OUTPUT"
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
           path: |
             ~/.cache/go-build
             ~/go/pkg/mod
             ~/.cache/ms-playwright
-          key: e2e-${{ runner.os }}-${{ matrix.browser }}-${{ hashFiles('go.sum', 'e2e/package-lock.json') }}
-          restore-keys: e2e-${{ runner.os }}-${{ matrix.browser }}-
+          key: e2e-${{ steps.host.outputs.release }}-${{ matrix.browser }}-${{ hashFiles('go.sum', 'e2e/package-lock.json') }}
+          restore-keys: e2e-${{ steps.host.outputs.release }}-${{ matrix.browser }}-
       - env:
           E2E_BROWSER: ${{ matrix.browser }}
           E2E_GROUP: ${{ matrix.group.group }}
@@ -233,6 +236,7 @@ jobs:
       - uses: jdx/mise-action@3c2e0cf82a5b2e5249f0d3635a4d83d0ae861518
         with:
           install_args: just node go kind kubectl helm
+      - run: just ci-kind-host
       - run: just test-cluster-mode
       - run: just cluster-mode-diagnostics
         if: failure()
@@ -273,14 +277,17 @@ jobs:
       - uses: jdx/mise-action@3c2e0cf82a5b2e5249f0d3635a4d83d0ae861518
         with:
           install_args: just node go kind kubectl helm
+      - run: just ci-kind-host
+      - id: host
+        run: echo "release=$(lsb_release -si)-$(lsb_release -sr)" >> "$GITHUB_OUTPUT"
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
           path: |
             ~/.cache/go-build
             ~/go/pkg/mod
             ~/.cache/ms-playwright
-          key: cluster-mode-${{ runner.os }}-${{ matrix.browser }}-${{ hashFiles('go.sum', 'e2e/package-lock.json') }}
-          restore-keys: cluster-mode-${{ runner.os }}-${{ matrix.browser }}-
+          key: cluster-mode-${{ steps.host.outputs.release }}-${{ matrix.browser }}-${{ hashFiles('go.sum', 'e2e/package-lock.json') }}
+          restore-keys: cluster-mode-${{ steps.host.outputs.release }}-${{ matrix.browser }}-
       - env:
           BROWSER: ${{ matrix.browser }}
         run: just test-cluster-mode-browser "$BROWSER"
@@ -319,6 +326,7 @@ jobs:
       - uses: jdx/mise-action@3c2e0cf82a5b2e5249f0d3635a4d83d0ae861518
         with:
           install_args: just node go kind kubectl helm
+      - run: just ci-kind-host
       - run: just test-integration MCP
       - run: just cluster-down
         if: always()
