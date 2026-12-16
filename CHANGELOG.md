@@ -1,5 +1,22 @@
 # Changelog
 
+## [2.2.8](https://github.com/sophotechlabs/spinoza/compare/v2.2.7...v2.2.8) (2026-12-15)
+
+
+### Bug Fixes
+
+* **ci:** fit the kind and browser jobs to the ubuntu 26.04 runners ([145c847](https://github.com/sophotechlabs/spinoza/commit/145c847f2bdc5b6db98c50f321a1e9930b175ae6))
+* **ci:** install mise on Windows without unzip ([7db0f8f](https://github.com/sophotechlabs/spinoza/commit/7db0f8f3e598ef7e30e15c456c3f7d50367f1994))
+* **deps:** move the frontend dev tools past the cross-spawn and minimatch advisories ([1bf6ebe](https://github.com/sophotechlabs/spinoza/commit/1bf6ebeffa175b4a7be361c1dff07f2c132c39b5))
+* **deps:** take Go 1.27.5, x/net 0.65.0 and echo 4.16.6 past their advisories ([9f960a4](https://github.com/sophotechlabs/spinoza/commit/9f960a40f693a8c18366b846a3d482e031ba8ca7))
+* **install:** unpack the release zips without Expand-Archive ([62da3be](https://github.com/sophotechlabs/spinoza/commit/62da3be2b8a794e8ea498223f7b689a2c403f3a7))
+* **transcript:** accept only the session names spinoza mints ([454b1da](https://github.com/sophotechlabs/spinoza/commit/454b1da2445efc3a058d884515d8a14cb1b28e53))
+
+
+### CI
+
+* **codeql:** keep the e2e suite out of the scan with the other test code ([404cf75](https://github.com/sophotechlabs/spinoza/commit/404cf753d5ba0375b25b48584ababa72ed1b8756))
+
 ## [2.2.7](https://github.com/sophotechlabs/spinoza/compare/v2.2.6...v2.2.7) (2026-11-17)
 
 
