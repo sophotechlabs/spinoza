@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM node:24.19.0-alpine AS web
+FROM --platform=$BUILDPLATFORM node:24.19.0-alpine AS web
 WORKDIR /src/frontend
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci
@@ -9,7 +9,7 @@ ARG SPINOZA_VERSION=dev
 ENV SPINOZA_VERSION=${SPINOZA_VERSION}
 RUN npm run build
 
-FROM golang:1.27.5-alpine AS build
+FROM --platform=$BUILDPLATFORM golang:1.27.5-alpine AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download

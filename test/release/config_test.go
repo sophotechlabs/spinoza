@@ -5,6 +5,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"testing"
 	"time"
@@ -158,6 +159,22 @@ func runTrivyCoverage(t *testing.T, report string) (string, error) {
 	command := exec.CommandContext(ctx, "bash", script, path)
 	output, err := command.CombinedOutput()
 	return string(output), err
+}
+
+func TestTheContainerBuildCompilesWithoutEmulation(t *testing.T) {
+	data, err := os.ReadFile(filepath.Join(repositoryRoot(t), "Dockerfile"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, stage := range []string{"web", "build"} {
+		pattern := regexp.MustCompile(`(?m)^FROM --platform=\$BUILDPLATFORM \S+ AS ` + stage + `$`)
+		if !pattern.Match(data) {
+			t.Errorf("the %s stage does not run on the build platform", stage)
+		}
+	}
+	if !strings.Contains(string(data), "GOARCH=${TARGETARCH} go build") {
+		t.Error("the build stage does not cross-compile for the target architecture")
+	}
 }
 
 func TestTheContainerBuildCopiesOnlyRequiredGoSources(t *testing.T) {
