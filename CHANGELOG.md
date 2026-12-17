@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.2.9](https://github.com/sophotechlabs/spinoza/compare/v2.2.8...v2.2.9) (2026-12-16)
+
+
+### Bug Fixes
+
+* **deps:** take semver 6.3.2 and 7.8.6 past the range-parsing advisory ([21cf5cb](https://github.com/sophotechlabs/spinoza/commit/21cf5cbd372fc9f46317e6110cc2a8e1ce46e982))
+
+
+### CI
+
+* **release:** compile both image architectures without emulation ([8121972](https://github.com/sophotechlabs/spinoza/commit/81219724c7e7ade45c363770f3db39ceef235ff5))
+
 ## [2.2.8](https://github.com/sophotechlabs/spinoza/compare/v2.2.7...v2.2.8) (2026-12-15)
 
 
