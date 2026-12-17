@@ -65,15 +65,16 @@ func (value *workflowScalar) UnmarshalYAML(node *yaml.Node) error {
 }
 
 type workflowJob struct {
-	If             string            `yaml:"if"`
-	Uses           string            `yaml:"uses"`
-	Needs          stringList        `yaml:"needs"`
-	Outputs        map[string]string `yaml:"outputs"`
-	Permissions    map[string]string `yaml:"permissions"`
-	Steps          []workflowStep    `yaml:"steps"`
-	Strategy       map[string]any    `yaml:"strategy"`
-	TimeoutMinutes any               `yaml:"timeout-minutes"`
-	With           map[string]any    `yaml:"with"`
+	If             string              `yaml:"if"`
+	Uses           string              `yaml:"uses"`
+	Needs          stringList          `yaml:"needs"`
+	Concurrency    workflowConcurrency `yaml:"concurrency"`
+	Outputs        map[string]string   `yaml:"outputs"`
+	Permissions    map[string]string   `yaml:"permissions"`
+	Steps          []workflowStep      `yaml:"steps"`
+	Strategy       map[string]any      `yaml:"strategy"`
+	TimeoutMinutes any                 `yaml:"timeout-minutes"`
+	With           map[string]any      `yaml:"with"`
 }
 
 type workflowStep struct {

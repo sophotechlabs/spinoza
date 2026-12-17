@@ -1,6 +1,7 @@
 package release_test
 
 import (
+	"slices"
 	"strings"
 	"testing"
 )
@@ -192,4 +193,42 @@ func TestReleaseWorkflowsNeverCancelInProgress(t *testing.T) {
 			}
 		})
 	}
+}
+
+func TestReleaseJobsSharingALockNeverQueueTogether(t *testing.T) {
+	workflow := readYAML[workflowFile](t, ".github/workflows/release-artifacts.yaml")
+	holders := []string{}
+	for name, job := range workflow.Jobs {
+		if job.Concurrency.Group == "release-checksums" {
+			holders = append(holders, name)
+		}
+	}
+	slices.Sort(holders)
+	want := []string{"chart", "desktop", "desktop-linux", "publish"}
+	if !slices.Equal(holders, want) {
+		t.Fatalf("jobs holding the checksums lock = %v, want %v", holders, want)
+	}
+	for index, first := range holders {
+		for _, second := range holders[index+1:] {
+			if waitsFor(workflow, first, second) {
+				continue
+			}
+			if waitsFor(workflow, second, first) {
+				continue
+			}
+			t.Errorf("%s and %s can wait for the checksums lock together, and GitHub cancels one of them", first, second)
+		}
+	}
+}
+
+func waitsFor(workflow workflowFile, name, target string) bool {
+	for _, need := range workflow.Jobs[name].Needs {
+		if need == target {
+			return true
+		}
+		if waitsFor(workflow, need, target) {
+			return true
+		}
+	}
+	return false
 }

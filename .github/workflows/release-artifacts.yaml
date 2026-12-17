@@ -143,6 +143,7 @@ jobs:
       - version
       - dist
       - image
+      - desktop-linux
     runs-on: ubuntu-latest
     timeout-minutes: 20
     concurrency:
