@@ -1,12 +1,12 @@
 {
-  "sha": "6a3f44c7f5ffc414705c77e22fa78c4a4a3e478f",
-  "runUrl": "https://github.com/sophotechlabs/spinoza/actions/runs/44070285659",
+  "sha": "a1a5aedbd4208b45f556a1e45944d53f6386a0ce",
+  "runUrl": "https://github.com/sophotechlabs/spinoza/actions/runs/50770761369",
   "trigger": "schedule",
-  "finishedAt": "2026-11-17T11:43:57.043Z",
+  "finishedAt": "2026-12-21T10:27:19.784Z",
   "jobs": {
     "total": 95,
-    "failed": 31,
-    "minutes": 737.6
+    "failed": 0,
+    "minutes": 750.5
   },
   "groups": [
     {
@@ -17,37 +17,37 @@
     {
       "name": "e2e / checks-issues-worklist / chromium",
       "conclusion": "success",
-      "minutes": 8.1
+      "minutes": 7.3
     },
     {
       "name": "e2e / checks-issues-worklist / firefox",
       "conclusion": "success",
-      "minutes": 8.2
+      "minutes": 7.5
     },
     {
       "name": "e2e / checks-issues-worklist / webkit",
-      "conclusion": "failure",
-      "minutes": 5.8
-    },
-    {
-      "name": "e2e / cluster mode / chromium",
-      "conclusion": "success",
-      "minutes": 6.1
-    },
-    {
-      "name": "e2e / cluster mode / firefox",
-      "conclusion": "success",
-      "minutes": 7.8
-    },
-    {
-      "name": "e2e / cluster mode / webkit",
       "conclusion": "success",
       "minutes": 7.7
     },
     {
+      "name": "e2e / cluster mode / chromium",
+      "conclusion": "success",
+      "minutes": 6.3
+    },
+    {
+      "name": "e2e / cluster mode / firefox",
+      "conclusion": "success",
+      "minutes": 6.5
+    },
+    {
+      "name": "e2e / cluster mode / webkit",
+      "conclusion": "success",
+      "minutes": 5.8
+    },
+    {
       "name": "e2e / cluster-mode-auth",
       "conclusion": "success",
-      "minutes": 12.2
+      "minutes": 11.2
     },
     {
       "name": "e2e / distribution-desktop-install",
@@ -62,287 +62,287 @@
     {
       "name": "e2e / foundation-security / chromium",
       "conclusion": "success",
-      "minutes": 3.8
+      "minutes": 3.9
     },
     {
       "name": "e2e / foundation-security / firefox",
       "conclusion": "success",
-      "minutes": 3.6
+      "minutes": 3.5
     },
     {
       "name": "e2e / foundation-security / webkit",
-      "conclusion": "failure",
-      "minutes": 6.4
+      "conclusion": "success",
+      "minutes": 3.8
     },
     {
       "name": "e2e / gitops / chromium",
-      "conclusion": "failure",
-      "minutes": 8.2
+      "conclusion": "success",
+      "minutes": 8.1
     },
     {
       "name": "e2e / gitops / firefox",
-      "conclusion": "failure",
-      "minutes": 7.6
+      "conclusion": "success",
+      "minutes": 8.6
     },
     {
       "name": "e2e / gitops / webkit",
-      "conclusion": "failure",
-      "minutes": 6.6
+      "conclusion": "success",
+      "minutes": 8.2
     },
     {
       "name": "e2e / helm / chromium",
       "conclusion": "success",
-      "minutes": 5.3
+      "minutes": 4.5
     },
     {
       "name": "e2e / helm / firefox",
       "conclusion": "success",
-      "minutes": 4.5
+      "minutes": 4.2
     },
     {
       "name": "e2e / helm / webkit",
-      "conclusion": "failure",
-      "minutes": 6
+      "conclusion": "success",
+      "minutes": 4.1
     },
     {
       "name": "e2e / inspect-compare-rbac-topology / chromium",
-      "conclusion": "failure",
-      "minutes": 7.7
+      "conclusion": "success",
+      "minutes": 7.2
     },
     {
       "name": "e2e / inspect-compare-rbac-topology / firefox",
-      "conclusion": "failure",
-      "minutes": 8.2
+      "conclusion": "success",
+      "minutes": 9.8
     },
     {
       "name": "e2e / inspect-compare-rbac-topology / webkit",
-      "conclusion": "failure",
-      "minutes": 8.2
+      "conclusion": "success",
+      "minutes": 8.7
     },
     {
       "name": "e2e / mcp-cli",
       "conclusion": "success",
-      "minutes": 2.9
+      "minutes": 3.5
     },
     {
       "name": "e2e / multicluster-fleet / chromium",
-      "conclusion": "failure",
-      "minutes": 8
+      "conclusion": "success",
+      "minutes": 7
     },
     {
       "name": "e2e / multicluster-fleet / firefox",
-      "conclusion": "failure",
-      "minutes": 8
+      "conclusion": "success",
+      "minutes": 8.5
     },
     {
       "name": "e2e / multicluster-fleet / webkit",
-      "conclusion": "failure",
-      "minutes": 7.9
+      "conclusion": "success",
+      "minutes": 9
     },
     {
       "name": "e2e / mutations-protection-history / chromium",
       "conclusion": "success",
-      "minutes": 4.8
+      "minutes": 4.3
     },
     {
       "name": "e2e / mutations-protection-history / firefox",
       "conclusion": "success",
-      "minutes": 5.5
+      "minutes": 4.9
     },
     {
       "name": "e2e / mutations-protection-history / webkit",
-      "conclusion": "failure",
-      "minutes": 6.5
+      "conclusion": "success",
+      "minutes": 5.1
     },
     {
       "name": "e2e / navigation-interaction / chromium",
-      "conclusion": "failure",
-      "minutes": 8.1
+      "conclusion": "success",
+      "minutes": 9.9
     },
     {
       "name": "e2e / navigation-interaction / firefox",
-      "conclusion": "failure",
-      "minutes": 7.7
-    },
-    {
-      "name": "e2e / navigation-interaction / webkit",
-      "conclusion": "failure",
-      "minutes": 7.8
-    },
-    {
-      "name": "e2e / observability-traffic / chromium",
-      "conclusion": "success",
-      "minutes": 4.5
-    },
-    {
-      "name": "e2e / observability-traffic / firefox",
-      "conclusion": "success",
-      "minutes": 3.6
-    },
-    {
-      "name": "e2e / observability-traffic / webkit",
-      "conclusion": "failure",
-      "minutes": 4.6
-    },
-    {
-      "name": "e2e / outage / chromium",
-      "conclusion": "success",
-      "minutes": 4.3
-    },
-    {
-      "name": "e2e / outage / firefox",
-      "conclusion": "success",
-      "minutes": 4.3
-    },
-    {
-      "name": "e2e / outage / webkit",
-      "conclusion": "failure",
-      "minutes": 6.4
-    },
-    {
-      "name": "e2e / resilience-capacity-soak / chromium",
-      "conclusion": "failure",
-      "minutes": 7.8
-    },
-    {
-      "name": "e2e / resilience-capacity-soak / firefox",
-      "conclusion": "failure",
-      "minutes": 7.9
-    },
-    {
-      "name": "e2e / resilience-capacity-soak / webkit",
-      "conclusion": "failure",
-      "minutes": 7.9
-    },
-    {
-      "name": "e2e / resources-live-tables / chromium",
-      "conclusion": "failure",
-      "minutes": 7.9
-    },
-    {
-      "name": "e2e / resources-live-tables / firefox",
-      "conclusion": "failure",
-      "minutes": 8.4
-    },
-    {
-      "name": "e2e / resources-live-tables / webkit",
-      "conclusion": "failure",
-      "minutes": 7.8
-    },
-    {
-      "name": "e2e / select",
-      "conclusion": "success",
-      "minutes": 0.2
-    },
-    {
-      "name": "e2e / streams-terminals-forwards / chromium",
-      "conclusion": "failure",
-      "minutes": 8.1
-    },
-    {
-      "name": "e2e / streams-terminals-forwards / firefox",
-      "conclusion": "failure",
-      "minutes": 8.9
-    },
-    {
-      "name": "e2e / streams-terminals-forwards / webkit",
-      "conclusion": "failure",
-      "minutes": 6.4
-    },
-    {
-      "name": "e2e / suite-contract",
-      "conclusion": "success",
-      "minutes": 0.4
-    },
-    {
-      "name": "e2e / visual-accessibility / chromium",
-      "conclusion": "failure",
-      "minutes": 7.8
-    },
-    {
-      "name": "e2e / visual-accessibility / firefox",
-      "conclusion": "failure",
-      "minutes": 8
-    },
-    {
-      "name": "e2e / visual-accessibility / webkit",
-      "conclusion": "failure",
-      "minutes": 8.5
-    },
-    {
-      "name": "fuzz / fuzz (., FuzzServingCheckPublicURL)",
-      "conclusion": "success",
-      "minutes": 11.9
-    },
-    {
-      "name": "fuzz / fuzz (./internal/access, FuzzDecisionAggregation)",
-      "conclusion": "success",
-      "minutes": 11.2
-    },
-    {
-      "name": "fuzz / fuzz (./internal/auth, FuzzRoleAuthorization)",
-      "conclusion": "success",
-      "minutes": 10.4
-    },
-    {
-      "name": "fuzz / fuzz (./internal/charts, FuzzChartIndex)",
-      "conclusion": "success",
-      "minutes": 10.4
-    },
-    {
-      "name": "fuzz / fuzz (./internal/charts, FuzzFetchableRepositoryURL)",
-      "conclusion": "success",
-      "minutes": 10.4
-    },
-    {
-      "name": "fuzz / fuzz (./internal/checks, FuzzParseRules)",
-      "conclusion": "success",
-      "minutes": 10.9
-    },
-    {
-      "name": "fuzz / fuzz (./internal/issues, FuzzCursor)",
-      "conclusion": "success",
-      "minutes": 10.5
-    },
-    {
-      "name": "fuzz / fuzz (./internal/mcp, FuzzProtocol)",
-      "conclusion": "success",
-      "minutes": 11.1
-    },
-    {
-      "name": "fuzz / fuzz (./internal/mcp, FuzzStdioFraming)",
-      "conclusion": "success",
-      "minutes": 11.3
-    },
-    {
-      "name": "fuzz / fuzz (./internal/store, FuzzHistoryLimit)",
-      "conclusion": "success",
-      "minutes": 10.8
-    },
-    {
-      "name": "fuzz / fuzz (./internal/store, FuzzTimelineCellsRoundTrip)",
       "conclusion": "success",
       "minutes": 10.6
     },
     {
+      "name": "e2e / navigation-interaction / webkit",
+      "conclusion": "success",
+      "minutes": 10.7
+    },
+    {
+      "name": "e2e / observability-traffic / chromium",
+      "conclusion": "success",
+      "minutes": 3.2
+    },
+    {
+      "name": "e2e / observability-traffic / firefox",
+      "conclusion": "success",
+      "minutes": 3.9
+    },
+    {
+      "name": "e2e / observability-traffic / webkit",
+      "conclusion": "success",
+      "minutes": 3.6
+    },
+    {
+      "name": "e2e / outage / chromium",
+      "conclusion": "success",
+      "minutes": 3.5
+    },
+    {
+      "name": "e2e / outage / firefox",
+      "conclusion": "success",
+      "minutes": 3.3
+    },
+    {
+      "name": "e2e / outage / webkit",
+      "conclusion": "success",
+      "minutes": 3.7
+    },
+    {
+      "name": "e2e / resilience-capacity-soak / chromium",
+      "conclusion": "success",
+      "minutes": 7
+    },
+    {
+      "name": "e2e / resilience-capacity-soak / firefox",
+      "conclusion": "success",
+      "minutes": 7.8
+    },
+    {
+      "name": "e2e / resilience-capacity-soak / webkit",
+      "conclusion": "success",
+      "minutes": 6.8
+    },
+    {
+      "name": "e2e / resources-live-tables / chromium",
+      "conclusion": "success",
+      "minutes": 8.1
+    },
+    {
+      "name": "e2e / resources-live-tables / firefox",
+      "conclusion": "success",
+      "minutes": 7.3
+    },
+    {
+      "name": "e2e / resources-live-tables / webkit",
+      "conclusion": "success",
+      "minutes": 7.6
+    },
+    {
+      "name": "e2e / select",
+      "conclusion": "success",
+      "minutes": 0.1
+    },
+    {
+      "name": "e2e / streams-terminals-forwards / chromium",
+      "conclusion": "success",
+      "minutes": 4.9
+    },
+    {
+      "name": "e2e / streams-terminals-forwards / firefox",
+      "conclusion": "success",
+      "minutes": 5.3
+    },
+    {
+      "name": "e2e / streams-terminals-forwards / webkit",
+      "conclusion": "success",
+      "minutes": 5.5
+    },
+    {
+      "name": "e2e / suite-contract",
+      "conclusion": "success",
+      "minutes": 0.3
+    },
+    {
+      "name": "e2e / visual-accessibility / chromium",
+      "conclusion": "success",
+      "minutes": 11.5
+    },
+    {
+      "name": "e2e / visual-accessibility / firefox",
+      "conclusion": "success",
+      "minutes": 12.2
+    },
+    {
+      "name": "e2e / visual-accessibility / webkit",
+      "conclusion": "success",
+      "minutes": 13.6
+    },
+    {
+      "name": "fuzz / fuzz (., FuzzServingCheckPublicURL)",
+      "conclusion": "success",
+      "minutes": 11.6
+    },
+    {
+      "name": "fuzz / fuzz (./internal/access, FuzzDecisionAggregation)",
+      "conclusion": "success",
+      "minutes": 11.6
+    },
+    {
+      "name": "fuzz / fuzz (./internal/auth, FuzzRoleAuthorization)",
+      "conclusion": "success",
+      "minutes": 10.3
+    },
+    {
+      "name": "fuzz / fuzz (./internal/charts, FuzzChartIndex)",
+      "conclusion": "success",
+      "minutes": 10.3
+    },
+    {
+      "name": "fuzz / fuzz (./internal/charts, FuzzFetchableRepositoryURL)",
+      "conclusion": "success",
+      "minutes": 10.3
+    },
+    {
+      "name": "fuzz / fuzz (./internal/checks, FuzzParseRules)",
+      "conclusion": "success",
+      "minutes": 11.3
+    },
+    {
+      "name": "fuzz / fuzz (./internal/issues, FuzzCursor)",
+      "conclusion": "success",
+      "minutes": 10.4
+    },
+    {
+      "name": "fuzz / fuzz (./internal/mcp, FuzzProtocol)",
+      "conclusion": "success",
+      "minutes": 11.7
+    },
+    {
+      "name": "fuzz / fuzz (./internal/mcp, FuzzStdioFraming)",
+      "conclusion": "success",
+      "minutes": 11.2
+    },
+    {
+      "name": "fuzz / fuzz (./internal/store, FuzzHistoryLimit)",
+      "conclusion": "success",
+      "minutes": 10.6
+    },
+    {
+      "name": "fuzz / fuzz (./internal/store, FuzzTimelineCellsRoundTrip)",
+      "conclusion": "success",
+      "minutes": 10.7
+    },
+    {
       "name": "install / alpine, busybox wget",
       "conclusion": "success",
-      "minutes": 0.2
+      "minutes": 0.3
     },
     {
       "name": "install / alpine, curl on musl",
       "conclusion": "success",
-      "minutes": 0.3
+      "minutes": 0.2
     },
     {
       "name": "install / debian, curl on glibc",
       "conclusion": "success",
-      "minutes": 0.3
+      "minutes": 0.4
     },
     {
       "name": "install / debian, no downloader",
       "conclusion": "success",
-      "minutes": 0.2
+      "minutes": 0.3
     },
     {
       "name": "install / macos, binary and app",
@@ -356,33 +356,33 @@
     },
     {
       "name": "install / windows arm64, binary and PATH",
-      "conclusion": "failure",
+      "conclusion": "success",
       "minutes": 1.1
     },
     {
       "name": "mutation / mutation (checks-a-e)",
       "conclusion": "success",
-      "minutes": 15
+      "minutes": 11.3
     },
     {
       "name": "mutation / mutation (checks-f-j)",
       "conclusion": "success",
-      "minutes": 14.2
+      "minutes": 13.9
     },
     {
       "name": "mutation / mutation (checks-k-o)",
       "conclusion": "success",
-      "minutes": 8.5
+      "minutes": 8.3
     },
     {
       "name": "mutation / mutation (checks-p-r)",
       "conclusion": "success",
-      "minutes": 8.3
+      "minutes": 10.2
     },
     {
       "name": "mutation / mutation (checks-s-t)",
       "conclusion": "success",
-      "minutes": 8.5
+      "minutes": 10.3
     },
     {
       "name": "mutation / mutation (checks-u-z)",
@@ -392,72 +392,72 @@
     {
       "name": "mutation / mutation (cmd)",
       "conclusion": "success",
-      "minutes": 0.8
+      "minutes": 1.1
     },
     {
       "name": "mutation / mutation (internal-a-d)",
       "conclusion": "success",
-      "minutes": 18.5
+      "minutes": 13.7
     },
     {
       "name": "mutation / mutation (internal-e-l)",
       "conclusion": "success",
-      "minutes": 37.9
+      "minutes": 39.6
     },
     {
       "name": "mutation / mutation (internal-m-r)",
       "conclusion": "success",
-      "minutes": 17.9
+      "minutes": 17.3
     },
     {
       "name": "mutation / mutation (internal-s-z)",
       "conclusion": "success",
-      "minutes": 10.3
+      "minutes": 9.3
     },
     {
       "name": "mutation / mutation (resources-a-f)",
       "conclusion": "success",
-      "minutes": 4.7
+      "minutes": 3.9
     },
     {
       "name": "mutation / mutation (resources-g-l)",
       "conclusion": "success",
-      "minutes": 1
+      "minutes": 0.8
     },
     {
       "name": "mutation / mutation (resources-m-r)",
       "conclusion": "success",
-      "minutes": 14.5
+      "minutes": 10.5
     },
     {
       "name": "mutation / mutation (resources-s-z)",
       "conclusion": "success",
-      "minutes": 4.9
+      "minutes": 4.7
     },
     {
       "name": "mutation / mutation (root-default)",
       "conclusion": "success",
-      "minutes": 5.1
+      "minutes": 5.7
     },
     {
       "name": "mutation / mutation (root-desktop)",
       "conclusion": "success",
-      "minutes": 5.2
+      "minutes": 4.8
     },
     {
       "name": "mutation / mutation (server-a-c)",
       "conclusion": "success",
-      "minutes": 20
+      "minutes": 23.7
     },
     {
       "name": "mutation / mutation (server-d-e)",
       "conclusion": "success",
-      "minutes": 5.7
+      "minutes": 6.3
     },
     {
       "name": "mutation / mutation (server-f)",
       "conclusion": "success",
-      "minutes": 15.8
+      "minutes": 23.4
     },
     {
       "name": "mutation / mutation (server-g-l)",
@@ -467,62 +467,38 @@
     {
       "name": "mutation / mutation (server-m-r)",
       "conclusion": "success",
-      "minutes": 11
+      "minutes": 10.7
     },
     {
       "name": "mutation / mutation (server-s-z)",
       "conclusion": "success",
-      "minutes": 24.5
+      "minutes": 36.9
     },
     {
       "name": "mutation / mutation-total",
       "conclusion": "success",
-      "minutes": 0.2
+      "minutes": 0.1
     },
     {
       "name": "repeat",
       "conclusion": "success",
-      "minutes": 5.1
+      "minutes": 6.6
     }
   ],
-  "failures": [
-    "e2e / checks-issues-worklist / webkit",
-    "e2e / foundation-security / webkit",
-    "e2e / gitops / chromium",
-    "e2e / gitops / firefox",
-    "e2e / gitops / webkit",
-    "e2e / helm / webkit",
-    "e2e / inspect-compare-rbac-topology / chromium",
-    "e2e / inspect-compare-rbac-topology / firefox",
-    "e2e / inspect-compare-rbac-topology / webkit",
-    "e2e / multicluster-fleet / chromium",
-    "e2e / multicluster-fleet / firefox",
-    "e2e / multicluster-fleet / webkit",
-    "e2e / mutations-protection-history / webkit",
-    "e2e / navigation-interaction / chromium",
-    "e2e / navigation-interaction / firefox",
-    "e2e / navigation-interaction / webkit",
-    "e2e / observability-traffic / webkit",
-    "e2e / outage / webkit",
-    "e2e / resilience-capacity-soak / chromium",
-    "e2e / resilience-capacity-soak / firefox",
-    "e2e / resilience-capacity-soak / webkit",
-    "e2e / resources-live-tables / chromium",
-    "e2e / resources-live-tables / firefox",
-    "e2e / resources-live-tables / webkit",
-    "e2e / streams-terminals-forwards / chromium",
-    "e2e / streams-terminals-forwards / firefox",
-    "e2e / streams-terminals-forwards / webkit",
-    "e2e / visual-accessibility / chromium",
-    "e2e / visual-accessibility / firefox",
-    "e2e / visual-accessibility / webkit",
-    "install / windows arm64, binary and PATH"
+  "failures": [],
+  "flaky": [
+    {
+      "title": "at 200% browser zoom › the whole workspace stays reachable by scrolling",
+      "file": "specs-full/viewport.spec.ts",
+      "line": 89,
+      "project": "webkit",
+      "attempts": 2
+    }
   ],
-  "flaky": [],
-  "e2eCoverage": 47.1,
+  "e2eCoverage": 64.3,
   "mutation": {
     "shards": 73,
-    "killed": 7824,
+    "killed": 7823,
     "lived": 0,
     "uncovered": 341,
     "score": 100
@@ -531,31 +507,31 @@
     {
       "suite": "cluster-mode-auth",
       "covered": 4926,
-      "total": 21386,
+      "total": 21387,
       "percent": 23
     },
     {
       "suite": "cluster-mode-chromium",
-      "covered": 3864,
-      "total": 21386,
+      "covered": 3861,
+      "total": 21387,
       "percent": 18.1
     },
     {
       "suite": "cluster-mode-firefox",
-      "covered": 3862,
-      "total": 21386,
+      "covered": 3863,
+      "total": 21387,
       "percent": 18.1
     },
     {
       "suite": "cluster-mode-webkit",
-      "covered": 3868,
-      "total": 21386,
+      "covered": 3871,
+      "total": 21387,
       "percent": 18.1
     },
     {
       "suite": "mcp-cli",
       "covered": 794,
-      "total": 21580,
+      "total": 21581,
       "percent": 3.7
     }
   ]
