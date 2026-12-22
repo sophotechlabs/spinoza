@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.2.10](https://github.com/sophotechlabs/spinoza/compare/v2.2.9...v2.2.10) (2026-12-21)
+
+
+### Bug Fixes
+
+* **deps:** take vite 6.4.6 past the dev server advisory ([a1a5aed](https://github.com/sophotechlabs/spinoza/commit/a1a5aedbd4208b45f556a1e45944d53f6386a0ce))
+* **release:** stop the chart and desktop jobs cancelling each other ([4101dae](https://github.com/sophotechlabs/spinoza/commit/4101daee1a753d3b5ba8f4333d2f6bcbe9adb4af))
+
+
+### Miscellaneous
+
+* **ci:** nightly report for 2026-12-21 ([#78](https://github.com/sophotechlabs/spinoza/issues/78)) ([f367910](https://github.com/sophotechlabs/spinoza/commit/f367910e0b1efc80bf940729ebedfdfb3a7ce9a2))
+
 ## [2.2.9](https://github.com/sophotechlabs/spinoza/compare/v2.2.8...v2.2.9) (2026-12-16)
 
 
